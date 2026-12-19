@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""Dependency bridge for video copywriting hardware diagnostics."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+_deps = {}
+LOCAL_SENSING_VERSION = ""
+RUNTIME_DIR = Path(".")
+SEMANTIC_VISION_VERSION = ""
+SPEAKER_TRACK_VERSION = ""
+VENDOR_DIR = Path(".")
+VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION = ""
+VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION = ""
+VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION = ""
+VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION = ""
+VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION = ""
+VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE = ""
+VIDEO_COPYWRITING_SCENE_CACHE_VERSION = ""
+VIDEO_HWACCEL_DIRS = ()
+
+
+def configure_runtime_hardware_dependencies(**deps):
+    global LOCAL_SENSING_VERSION, RUNTIME_DIR, SEMANTIC_VISION_VERSION, SPEAKER_TRACK_VERSION, VENDOR_DIR
+    global VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION, VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION
+    global VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION
+    global VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION, VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION
+    global VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE, VIDEO_COPYWRITING_SCENE_CACHE_VERSION, VIDEO_HWACCEL_DIRS
+    _deps.update(deps)
+    LOCAL_SENSING_VERSION = deps.get("LOCAL_SENSING_VERSION", LOCAL_SENSING_VERSION)
+    RUNTIME_DIR = deps.get("RUNTIME_DIR", RUNTIME_DIR)
+    SEMANTIC_VISION_VERSION = deps.get("SEMANTIC_VISION_VERSION", SEMANTIC_VISION_VERSION)
+    SPEAKER_TRACK_VERSION = deps.get("SPEAKER_TRACK_VERSION", SPEAKER_TRACK_VERSION)
+    VENDOR_DIR = deps.get("VENDOR_DIR", VENDOR_DIR)
+    VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION = deps.get("VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION", VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION)
+    VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION = deps.get("VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION", VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION)
+    VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION = deps.get("VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION", VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION)
+    VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION = deps.get("VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION", VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION)
+    VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION = deps.get("VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION", VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION)
+    VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE = deps.get("VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE", VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE)
+    VIDEO_COPYWRITING_SCENE_CACHE_VERSION = deps.get("VIDEO_COPYWRITING_SCENE_CACHE_VERSION", VIDEO_COPYWRITING_SCENE_CACHE_VERSION)
+    VIDEO_HWACCEL_DIRS = deps.get("VIDEO_HWACCEL_DIRS", VIDEO_HWACCEL_DIRS)
+
+
+def dep(name):
+    value = _deps.get(name)
+    if value is None:
+        raise RuntimeError(f"video copywriting runtime diagnostics dependency not configured: {name}")
+    return value
+
+
+def get_ffmpeg_path(*args, **kwargs):
+    return dep("get_ffmpeg_path")(*args, **kwargs)
+
+
+def get_ffprobe_path(*args, **kwargs):
+    return dep("get_ffprobe_path")(*args, **kwargs)
+
+
+def get_funasr_model_path(*args, **kwargs):
+    return dep("get_funasr_model_path")(*args, **kwargs)
+
+
+def get_video_clip_prepare_workers(*args, **kwargs):
+    return dep("get_video_clip_prepare_workers")(*args, **kwargs)
+
+
+def get_video_copywriting_plugin_resource_plan(*args, **kwargs):
+    return dep("get_video_copywriting_plugin_resource_plan")(*args, **kwargs)
+
+
+def iter_ffmpeg_video_input_commands(*args, **kwargs):
+    return dep("iter_ffmpeg_video_input_commands")(*args, **kwargs)

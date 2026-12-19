@@ -1,0 +1,12 @@
+# 桌面开发与基础媒体处理。GPU、转写和声音模型按需安装。
+certifi>=2024.2.2
+httpx>=0.27,<1
+requests>=2.32,<3
+Pillow>=10
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<5
+pydantic>=2,<3
+PyYAML>=6,<7
+rapidfuzz>=3,<4
+pypinyin>=0.51,<1
+scenedetect>=0.6,<0.8

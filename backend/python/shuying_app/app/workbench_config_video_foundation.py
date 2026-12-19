@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""Video-copywriting dependency wiring section."""
+
+from __future__ import annotations
+
+from .workbench_imports import *
+
+
+def configure_video_workbench_foundation_dependencies():
+    modular_video_copywriting_cache.configure_video_copywriting_cache_dependencies(
+        BASE_DIR=BASE_DIR,
+        LOCAL_SENSING_VERSION=LOCAL_SENSING_VERSION,
+        VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION=VIDEO_COPYWRITING_AI_BATCH_CACHE_VERSION,
+        VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION=VIDEO_COPYWRITING_AI_CLIP_CACHE_VERSION,
+        VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE=VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE,
+    )
+    modular_video_copywriting_runtime_cache.configure_video_copywriting_runtime_cache_dependencies(
+        BASE_DIR=BASE_DIR,
+        SEMANTIC_VISION_VERSION=SEMANTIC_VISION_VERSION,
+        VENDOR_DIR=VENDOR_DIR,
+        VIDEO_COPYWRITING_AUDIO_CACHE_VERSION=VIDEO_COPYWRITING_AUDIO_CACHE_VERSION,
+        VIDEO_COPYWRITING_DEPENDENCY_FAILURE_TTL_SECONDS=VIDEO_COPYWRITING_DEPENDENCY_FAILURE_TTL_SECONDS,
+        VIDEO_COPYWRITING_DEPENDENCY_INSTALL_CACHE_VERSION=VIDEO_COPYWRITING_DEPENDENCY_INSTALL_CACHE_VERSION,
+        VIDEO_COPYWRITING_OCR_CACHE_VERSION=VIDEO_COPYWRITING_OCR_CACHE_VERSION,
+        VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION=VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION,
+        VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION=VIDEO_COPYWRITING_QUALITY_SELF_TEST_CACHE_VERSION,
+        VIDEO_COPYWRITING_SCENE_CACHE_VERSION=VIDEO_COPYWRITING_SCENE_CACHE_VERSION,
+        VIDEO_COPYWRITING_VISION_EMBED_VERSION=VIDEO_COPYWRITING_VISION_EMBED_VERSION,
+        VIDEO_COPYWRITING_VISUAL_EMBED_CACHE_VERSION=VIDEO_COPYWRITING_VISUAL_EMBED_CACHE_VERSION,
+        WHISPER_CHINESE_PROMPT=WHISPER_CHINESE_PROMPT,
+    )
+    modular_video_copywriting_dialogue_evidence.configure_video_copywriting_dialogue_evidence_dependencies(
+        redact_ai_secret=redact_ai_secret,
+    )
+    modular_video_copywriting_text_rules.configure_video_copywriting_text_rules_dependencies(
+        VIDEO_COPYWRITING_ORIGINAL_RATIO_TOLERANCE=VIDEO_COPYWRITING_ORIGINAL_RATIO_TOLERANCE,
+    )
+    modular_video_copywriting_project_evidence.configure_video_copywriting_project_evidence_dependencies(
+        BASE_DIR=BASE_DIR,
+        FINAL_STORY_TRACK_VERSION=FINAL_STORY_TRACK_VERSION,
+        LOCAL_SENSING_VERSION=LOCAL_SENSING_VERSION,
+        VIDEO_COPYWRITING_EVENT_TIMELINE_TARGET_SECONDS=VIDEO_COPYWRITING_EVENT_TIMELINE_TARGET_SECONDS,
+        VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION=VIDEO_COPYWRITING_PROJECT_EVIDENCE_VERSION,
+        VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION=VIDEO_COPYWRITING_QUALITY_ENGINE_VERSION,
+        VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE=VIDEO_COPYWRITING_RECOGNITION_EVIDENCE_MODE,
+        WRITING_EVENT_TRACK_VERSION=WRITING_EVENT_TRACK_VERSION,
+        SemanticVisionEngine=SemanticVisionEngine,
+        build_final_story_track=build_final_story_track,
+        build_writing_event_track=build_writing_event_track,
+        redact_ai_secret=redact_ai_secret,
+    )
+    modular_video_copywriting_ui.configure_video_copywriting_ui_dependencies(
+        VIDEO_COPYWRITING_CHAT_MEMORY_TURNS=VIDEO_COPYWRITING_CHAT_MEMORY_TURNS,
+        VIDEO_COPYWRITING_CHAT_MODEL_PLACEHOLDER=VIDEO_COPYWRITING_CHAT_MODEL_PLACEHOLDER,
+        VIDEO_COPYWRITING_ORIGINAL_RATIO_DROPDOWN_OPTIONS=VIDEO_COPYWRITING_ORIGINAL_RATIO_DROPDOWN_OPTIONS,
+        VIDEO_COPYWRITING_ORIGINAL_RATIO_PLACEHOLDER=VIDEO_COPYWRITING_ORIGINAL_RATIO_PLACEHOLDER,
+        get_ffmpeg_path=get_ffmpeg_path,
+        get_icon=get_icon,
+        get_vlc_import_error=lambda: modular_app_facade.VLC_IMPORT_ERROR,
+        iter_ffmpeg_video_input_commands=iter_ffmpeg_video_input_commands,
+        load_vlc_module=load_vlc_module,
+    )
+    modular_video_transcode_ui.configure_video_transcode_ui_dependencies(
+        BASE_DIR=BASE_DIR,
+        get_ffmpeg_path=get_ffmpeg_path,
+        get_ffprobe_path=get_ffprobe_path,
+    )
+    modular_video_copywriting_generation_rules.configure_video_copywriting_generation_rules_dependencies(
+        VIDEO_COPYWRITING_LONG_SCRIPT_DEFAULT_TARGET_CHARS=VIDEO_COPYWRITING_LONG_SCRIPT_DEFAULT_TARGET_CHARS,
+        VIDEO_COPYWRITING_LONG_SCRIPT_PRECISE_TARGET_TRIGGER_CHARS=VIDEO_COPYWRITING_LONG_SCRIPT_PRECISE_TARGET_TRIGGER_CHARS,
+        VIDEO_COPYWRITING_LONG_SCRIPT_SINGLE_TARGET_TOLERANCE=VIDEO_COPYWRITING_LONG_SCRIPT_SINGLE_TARGET_TOLERANCE,
+        VIDEO_COPYWRITING_LONG_SCRIPT_TRIGGER_CHARS=VIDEO_COPYWRITING_LONG_SCRIPT_TRIGGER_CHARS,
+    )

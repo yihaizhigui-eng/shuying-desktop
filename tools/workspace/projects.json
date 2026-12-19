@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "owner": "yihaizhigui-eng",
+  "repositories": [
+    {
+      "name": "shuying-desktop",
+      "label": "述影 AI 桌面版",
+      "visibility": "public",
+      "branch": "main"
+    },
+    {
+      "name": "shuying-manjie-studio",
+      "label": "述影漫界",
+      "visibility": "public",
+      "branch": "main"
+    },
+    {
+      "name": "shuying-web",
+      "label": "述影 AI 网页端",
+      "visibility": "public",
+      "branch": "main"
+    },
+    {
+      "name": "shuying-ui-lab",
+      "label": "述影新 UI 2",
+      "visibility": "public",
+      "branch": "main"
+    },
+    {
+      "name": "guigui-tts",
+      "label": "龟龟 TTS",
+      "visibility": "public",
+      "branch": "main"
+    },
+    {
+      "name": "guigui-motion",
+      "label": "GuiguiMotion",
+      "visibility": "public",
+      "branch": "main"
+    }
+  ]
+}
