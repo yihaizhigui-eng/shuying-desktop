@@ -4,6 +4,8 @@
 
 **分类**　视频创作　·　公开源码　·　主分支 `main`
 
+[工程问题库](docs/engineering-history/README.md) · [按组件找问题](docs/engineering-history/by-component.md) · [更新说明](更新说明.md)
+
 ## 获取代码
 
 在准备存放项目的目录打开 PowerShell。已安装 Git 就能克隆。只想读源码，可在仓库首页点 Code → Download ZIP。
